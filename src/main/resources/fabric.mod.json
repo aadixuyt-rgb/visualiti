@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "visualiti",
+  "version": "${version}",
+  "name": "Visualiti",
+  "description": "A movable and resizable in-game utility panel.",
+  "authors": ["aadixuyt-rgb"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pl.visualiti.VisualitiClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
