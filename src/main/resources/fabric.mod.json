@@ -3,13 +3,14 @@
   "id": "visualiti",
   "version": "${version}",
   "name": "Visualiti",
-  "description": "A movable and resizable in-game utility panel.",
+  "description": "A movable and resizable in-game utility panel showing your last target, with a focus mode (X) that hides everything except that target.",
   "authors": ["aadixuyt-rgb"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": ["pl.visualiti.VisualitiClient"]
   },
+  "mixins": ["visualiti.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.4",
