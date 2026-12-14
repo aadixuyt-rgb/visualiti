@@ -42,7 +42,7 @@ public final class PanelScreen extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         ctx.fill(0, 0, this.width, this.height, 0x66000000);
-        PanelRenderer.draw(ctx, this.textRenderer, true);
+        PanelRenderer.draw(ctx, this.textRenderer, true, mouseX, mouseY);
 
         String hint1 = "Przeciągnij panel, aby go przesunąć";
         String hint2 = "Żółty róg (prawy dolny) zmienia rozmiar  •  V lub ESC zamyka";

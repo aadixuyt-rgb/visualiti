@@ -1,7 +1,9 @@
 package pl.visualiti;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 
 import java.util.UUID;
@@ -14,6 +16,8 @@ public final class VisualitiState {
     private static UUID targetUuid;
     private static String targetName = "";
     private static boolean focus;
+    /** Ostatnio znana encja celu (do rysowania modelu); odswiezana po UUID, gdy zniknie. */
+    private static Entity targetRef;
 
     private VisualitiState() {}
 
@@ -35,8 +39,32 @@ public final class VisualitiState {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || target == mc.player) return;
         targetUuid = target.getUuid();
+        targetRef = target;
         String name = target.getName().getString();
         targetName = name.isEmpty() ? "?" : name;
+    }
+
+    /**
+     * Zywa encja celu, jesli jest zaladowana w swiecie (do podgladu modelu), inaczej null.
+     * Szukamy po UUID, wiec dziala tez, gdy gracz zrespawnuje sie lub wejdzie ponownie w zasieg.
+     */
+    public static LivingEntity targetEntity() {
+        if (targetUuid == null) return null;
+        Entity ref = targetRef;
+        if (ref != null && !ref.isRemoved() && targetUuid.equals(ref.getUuid())) {
+            return ref instanceof LivingEntity living ? living : null;
+        }
+        MinecraftClient mc = MinecraftClient.getInstance();
+        ClientWorld world = mc.world;
+        if (world == null) return null;
+        for (Entity e : world.getEntities()) {
+            if (targetUuid.equals(e.getUuid())) {
+                targetRef = e;
+                return e instanceof LivingEntity living ? living : null;
+            }
+        }
+        targetRef = null;
+        return null;
     }
 
     /** Czy ta encje ma byc ukryta (render + celowanie)? */
