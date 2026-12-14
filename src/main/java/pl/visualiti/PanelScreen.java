@@ -3,7 +3,6 @@ package pl.visualiti;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
-import org.lwjgl.glfw.GLFW;
 
 /** Okno otwierane klawiszem V: mozna w nim przesuwac panel i zmieniac jego rozmiar. */
 public final class PanelScreen extends Screen {
@@ -45,7 +44,7 @@ public final class PanelScreen extends Screen {
         PanelRenderer.draw(ctx, this.textRenderer, true, mouseX, mouseY);
 
         String hint1 = "Przeciągnij panel, aby go przesunąć";
-        String hint2 = "Żółty róg (prawy dolny) zmienia rozmiar  •  V lub ESC zamyka";
+        String hint2 = "Żółty róg (prawy dolny) zmienia rozmiar  •  " + VisualitiClient.panelKeyName() + " lub ESC zamyka";
         ctx.drawTextWithShadow(this.textRenderer, hint1,
                 (this.width - this.textRenderer.getWidth(hint1)) / 2, this.height - 34, 0xFFFFFFFF);
         ctx.drawTextWithShadow(this.textRenderer, hint2,
@@ -97,7 +96,7 @@ public final class PanelScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_V) {
+        if (VisualitiClient.isPanelKey(keyCode, scanCode)) {
             this.close();
             return true;
         }

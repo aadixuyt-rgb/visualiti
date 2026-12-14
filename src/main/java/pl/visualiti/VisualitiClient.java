@@ -17,6 +17,21 @@ public class VisualitiClient implements ClientModInitializer {
     private static KeyBinding panelKey;
     private static KeyBinding focusKey;
 
+    /** Nazwa aktualnie przypisanego klawisza fokusu (zgodna z ustawieniami gracza). */
+    public static String focusKeyName() {
+        return focusKey == null ? "X" : focusKey.getBoundKeyLocalizedText().getString();
+    }
+
+    /** Nazwa aktualnie przypisanego klawisza okna panelu. */
+    public static String panelKeyName() {
+        return panelKey == null ? "V" : panelKey.getBoundKeyLocalizedText().getString();
+    }
+
+    /** Czy ten klawisz to (aktualnie przypisany) klawisz okna panelu. */
+    public static boolean isPanelKey(int keyCode, int scanCode) {
+        return panelKey != null && panelKey.matchesKey(keyCode, scanCode);
+    }
+
     @Override
     public void onInitializeClient() {
         PanelConfig.load();

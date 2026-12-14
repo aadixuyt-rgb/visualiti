@@ -71,7 +71,8 @@ public final class PanelRenderer {
             ctx.drawTextWithShadow(font, "Ostatni cel:", 5, 5, 0xFFAAAAAA);
             String name = VisualitiState.hasTarget() ? VisualitiState.targetName() : "—";
             ctx.drawTextWithShadow(font, fit(font, name, maxWidth), 5, 17, 0xFFFFFFFF);
-            String status = focus ? "Fokus: WŁĄCZONY [X]" : "Fokus: wyłączony [X]";
+            String key = VisualitiClient.focusKeyName();
+            String status = focus ? "Fokus: WŁĄCZONY [" + key + "]" : "Fokus: wyłączony [" + key + "]";
             ctx.drawTextWithShadow(font, fit(font, status, maxWidth), 5, 34, focus ? 0xFF66E07A : 0xFF8A8F98);
         } finally {
             m.pop();
