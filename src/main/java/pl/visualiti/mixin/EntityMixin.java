@@ -18,6 +18,14 @@ public class EntityMixin {
         }
     }
 
+    /** Crosshair i pociski pomijaja encje, dla ktorych canHit() == false. */
+    @Inject(method = "canHit()Z", at = @At("HEAD"), cancellable = true)
+    private void visualiti$noTarget(CallbackInfoReturnable<Boolean> cir) {
+        if (VisualitiState.shouldHide((Entity) (Object) this)) {
+            cir.setReturnValue(false);
+        }
+    }
+
     @Inject(method = "collidesWith(Lnet/minecraft/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
     private void visualiti$noCollide(Entity other, CallbackInfoReturnable<Boolean> cir) {
         if (VisualitiState.shouldHide(other)) {
